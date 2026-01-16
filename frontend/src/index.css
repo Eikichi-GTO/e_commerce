@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Crimson+Pro:wght@400;600&display=swap');
+
+:root {
+  --amazon-navy: #232f3e;
+  --amazon-dark: #131a22;
+  --amazon-orange: #febd69;
+  --amazon-gold: #f3a847;
+  --amazon-cream: #f8f3e8;
+  --ink: #1f2933;
+  --muted: #6b7280;
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #f7f6f2 0%, #f0f2f5 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.brand-serif {
+  font-family: 'Crimson Pro', serif;
+}
+
+.bg-amazon {
+  background-color: var(--amazon-navy);
+}
+
+.btn-amazon {
+  background: linear-gradient(180deg, #ffd07a 0%, var(--amazon-gold) 100%);
+  border: 1px solid #d29c4a;
+  color: #2b2b2b;
+}
+
+.btn-amazon:hover {
+  filter: brightness(0.95);
+  color: #2b2b2b;
+}
+
+.admin-shell {
+  min-height: calc(100vh - 64px);
+}
+
+.admin-sidebar {
+  background: var(--amazon-dark);
+  min-height: calc(100vh - 64px);
+  color: #fff;
+}
+
+.admin-sidebar a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+  color: #fff;
+  background: rgba(254, 189, 105, 0.15);
+}
+
+.admin-title {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.product-image-frame {
+  background: var(--amazon-navy);
+  overflow: hidden;
+}
+
+.product-image-frame img {
+  object-fit: contain;
+}
+
+.product-zoom img {
+  transition: transform 0.25s ease;
+  transform-origin: center;
+}
+
+.product-zoom:hover img {
+  transform: scale(2);
+  transition-delay: 2s;
+}
+
+.simple-carousel {
+  cursor: pointer;
+}
+
+.simple-carousel:focus {
+  outline: 2px solid var(--amazon-orange);
+  outline-offset: 4px;
+}
+
+.highlight-fade {
+  animation: highlightFade 0.35s ease;
+}
+
+@keyframes highlightFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-sticky-form {
+  position: sticky;
+  top: 90px;
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+}
+
+.card-stat {
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+}
+
+.table thead th {
+  background: #f5f6f8;
+}
+
+.auth-shell {
+  min-height: calc(100vh - 64px);
+  background: radial-gradient(circle at top, rgba(254, 189, 105, 0.25), transparent 50%),
+    linear-gradient(180deg, #f7f6f2 0%, #ffffff 100%);
+}

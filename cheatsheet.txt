@@ -1,0 +1,107 @@
+Git setup and daily workflow commands
+=====================================
+
+Installation and configuration
+------------------------------
+git --version              # verify Git is available; install if missing
+winget install Git.Git     # Windows package install (run once if needed)
+git config --global user.name "Your Name"   # set author name for all repos
+git config --global user.email "you@example.com"   # set author email
+
+Repository initialisation (run inside project root)
+---------------------------------------------------
+git init                   # create a new repository in the current folder
+git status                 # show tracked/untracked files and branch state
+git add .                  # stage all files for the first commit
+git commit -m "Initial commit"   # save the staged snapshot with a message
+
+Connecting to GitHub and first push
+-----------------------------------
+git branch -M main         # optional: rename current branch to main
+git remote add origin https://github.com/user/repo.git   # link remote
+git push -u origin main    # push first commit and set upstream branch
+
+Regular development loop
+------------------------
+git status                 # inspect changes before staging
+git add path/to/file.py    # stage specific files (repeat as needed)
+git commit -m "Describe change"   # record a new snapshot
+git pull                   # update local branch with remote changes
+git push                   # upload local commits to the remote
+git log --oneline --graph  # review commit history in compact form
+
+Dependency tracking
+-------------------
+pip freeze > requirements.txt   # capture current environment packages
+pip install -r requirements.txt # recreate the environment on another machine
+
+Virtual environment (venv) basics
+---------------------------------
+python -m venv .venv             # create a project-local virtual environment directory
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy Unrestricted   # unblock scripts if activation fails in PowerShell
+.\.venv\Scripts\Activate         # activate the venv in Windows PowerShell
+source .venv/bin/activate        # activate the venv on macOS/Linux shells
+deactivate                       # return to the global Python interpreter when finished
+
+Useful variations and flags
+---------------------------
+pip install --upgrade package          # upgrade a package to the newest release (-U shorthand)
+pip install --no-cache-dir -r requirements.txt   # install from file without using cached wheels
+pip freeze --local                     # list only packages in the active virtual environment
+git add -p                             # interactively stage portions of files
+git commit -am "Describe change"       # stage tracked files and commit in one step
+git push --force-with-lease            # overwrite remote branch while checking for new commits
+
+Django project bootstrap
+------------------------
+pip install django                     # install the Django framework inside your venv
+django-admin startproject carsandbikesblogproj   # scaffold a new Django project folder
+cd carsandbikesblogproj                # enter the project directory that holds manage.py
+pip install mysqlclient                # add the MySQL driver for Django database access
+python manage.py migrate               # create default Django tables in the configured database
+python manage.py runserver             # launch the development server at http://127.0.0.1:8000
+
+MySQL configuration for Django
+------------------------------
+# Update settings.py DATABASES section to point Django at the MySQL instance
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'carsandbikesblogdb',
+        'USER': 'root',
+        'PASSWORD': 'admin123',
+        'HOST': 'localhost',
+        'PORT': '3306',
+    }
+}
+
+Django management commands
+--------------------------
+python manage.py runserver             # start the development server on http://127.0.0.1:8000
+python manage.py runserver 0.0.0.0:8000   # expose the dev server to your network
+python manage.py makemigrations app    # create migration files for changes in a Django app
+python manage.py migrate               # apply pending migrations to the database
+python manage.py createsuperuser       # set up an admin user for the Django admin site
+python manage.py shell                 # open a Django-aware Python shell for quick experiments
+python manage.py test                  # run Django’s test suite
+python manage.py check                 # run system checks for configuration issues
+python manage.py collectstatic --noinput   # gather static assets for deployment
+python manage.py showmigrations        # list applied and pending migrations
+
+MySQL essentials
+----------------
+mysql -u username -p                   # connect to MySQL with password prompt
+mysql -h host -u username -p database  # connect to a remote database host
+SHOW DATABASES;                        # list all databases (run inside the mysql client)
+USE database_name;                     # switch to a specific database
+SHOW TABLES;                           # list tables in the current database
+mysqldump -u username -p database > backup.sql   # export a database to SQL
+mysql -u username -p database < backup.sql       # import a database from SQL
+
+Web project helpers
+-------------------
+python -m http.server 8000             # quick static file server for testing assets
+pip install gunicorn                   # install a WSGI server for production deployments
+npm install                            # install Node-based frontend dependencies (if used)
+npm run build                          # create a production build for frontend assets
+npm run dev                            # start the frontend development server (if configured)
